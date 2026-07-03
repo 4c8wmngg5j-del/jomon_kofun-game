@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歴史タイムワープゲーム - 縄文・古墳時代</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- ゲーム画面（左側） -->
+        <div class="game-area">
+            <div class="game-header">
+                <h1>歴史タイムワープゲーム</h1>
+                <div class="progress">
+                    <span id="questionCounter">問題 1/12</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <!-- キャラクター表示エリア -->
+                <div class="characters">
+                    <div class="character left" id="char-satoshi">
+                        <div class="char-portrait">🧑‍🎓<br>サトシ</div>
+                        <div class="char-name">サトシ</div>
+                    </div>
+                    <div class="character right" id="char-saori">
+                        <div class="char-portrait">👩‍🎓<br>さおり</div>
+                        <div class="char-name">さおり</div>
+                    </div>
+                </div>
+
+                <!-- ストーリー・問題表示エリア -->
+                <div class="story-area">
+                    <div class="scene-title" id="sceneTitle">教科書の中へ...</div>
+                    <div class="story-text" id="storyText">
+                        勉強中に教科書に吸い込まれてしまった。<br>
+                        歴史の謎を解いて、現代に戻ろう！
+                    </div>
+                </div>
+
+                <!-- 問題表示エリア -->
+                <div class="question-area">
+                    <div class="question-type" id="questionType">選択問題</div>
+                    <h2 id="questionText">問題が読み込まれています...</h2>
+
+                    <!-- 選択問題用 -->
+                    <div class="answers multiple-choice" id="answersMultiple">
+                        <button class="answer-btn choice-btn" data-answer="0">A. </button>
+                        <button class="answer-btn choice-btn" data-answer="1">B. </button>
+                        <button class="answer-btn choice-btn" data-answer="2">C. </button>
+                        <button class="answer-btn choice-btn" data-answer="3">D. </button>
+                    </div>
+
+                    <!-- 並べ替え問題用 -->
+                    <div class="answers sort-question" id="answersSort" style="display:none;">
+                        <div class="sort-instruction">ドラッグして並べ替えてください</div>
+                        <div class="sort-items" id="sortItems"></div>
+                        <div class="sort-result" id="sortResult"></div>
+                        <button class="answer-btn submit-btn" id="submitSortBtn">並べ替え完了</button>
+                    </div>
+
+                    <!-- マッチング問題用 -->
+                    <div class="answers matching-question" id="answersMatching" style="display:none;">
+                        <div class="matching-container">
+                            <div class="matching-column">
+                                <div class="matching-left" id="matchingLeft"></div>
+                            </div>
+                            <div class="matching-lines"></div>
+                            <div class="matching-column">
+                                <div class="matching-right" id="matchingRight"></div>
+                            </div>
+                        </div>
+                        <button class="answer-btn submit-btn" id="submitMatchingBtn">マッチング完了</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- チャット画面（右側） -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <h3>💬 会話ログ</h3>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message system">
+                    <span>ゲームが開始しました！</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 正解エフェクト -->
+        <div class="correct-overlay" id="correctOverlay">
+            <div class="correct-content">
+                <div class="correct-text">🎉 正解！ 🎉</div>
+                <div class="correct-sub">素晴らしい！</div>
+            </div>
+        </div>
+
+        <!-- 不正解エフェクト -->
+        <div class="incorrect-overlay" id="incorrectOverlay">
+            <div class="incorrect-content">
+                <div class="incorrect-text">❌ 不正解</div>
+                <div class="incorrect-sub">もう一度考えてみよう</div>
+            </div>
+        </div>
+
+        <!-- ゲーム終了画面 -->
+        <div class="game-over-overlay" id="gameOverOverlay" style="display:none;">
+            <div class="game-over-content">
+                <h2>🎊 タイムワープ完了！ 🎊</h2>
+                <div class="final-score">
+                    <p>最終スコア: <span id="finalScore">0</span>/12</p>
+                    <div class="score-message" id="scoreMessage"></div>
+                </div>
+                <button class="restart-btn" onclick="location.reload()">もう一度プレイ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
